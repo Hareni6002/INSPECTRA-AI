@@ -1,0 +1,10 @@
+flask
+flask-cors
+ultralytics
+pillow
+numpy
+reportlab
+# Optional local annotation pilot dependencies (CPU-compatible; model weights are separate)
+transformers
+accelerate
+segment-anything

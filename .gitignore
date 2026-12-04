@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+
+# Node
+node_modules/
+frontend/dist/
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Datasets and training
+backend/datasets/
+backend/runs/
+backend/models/
+
+# Runtime files
+backend/database/*.sqlite3
+backend/uploads/
+backend/reports/
+backend/test_images/
+
+# Temporary files
+_tmp_pilot_review/
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -17,6 +17,7 @@ class PredictionService:
     def __init__(self, model_path):
         if YOLO is None:
             raise ModelLoadError("ultralytics is not installed")
+        self.model_path = str(model_path)
         if not Path(model_path).is_file():
             raise ModelLoadError(f"Model file not found: {model_path}")
         try:
@@ -30,7 +31,7 @@ class PredictionService:
         logging.getLogger(__name__).info("Loaded %s model with classes: %s", self.task, self.names)
 
     def model_info(self):
-        return {"task": self.task, "architecture": "Ultralytics YOLO11 classification", "classes": self.names, "class_count": len(self.names), "model_file": "models/best.pt"}
+        return {"task": self.task, "architecture": "Ultralytics YOLO11 classification", "classes": self.names, "class_count": len(self.names), "model_file": str(self.model_path)}
 
     def predict(self, image_path):
         try:

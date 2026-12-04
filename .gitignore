@@ -38,3 +38,11 @@ _tmp_pilot_review/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Model directories
+backend/models/

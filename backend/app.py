@@ -13,7 +13,7 @@ from werkzeug.exceptions import HTTPException
 # ============================================================
 
 try:
-    from .config import Config
+    from .config import Config, missing_required_model_files
     from .database import init_db
 
     from .routes.history_routes import history_bp
@@ -32,7 +32,7 @@ except ImportError:
 
     # Direct python app.py compatibility
 
-    from config import Config
+    from config import Config, missing_required_model_files
     from database import init_db
 
     from routes.history_routes import history_bp
@@ -115,6 +115,14 @@ def create_app(config_object=Config, prediction_service=None):
     # --------------------------------------------------------
 
     if prediction_service is None:
+
+        missing_models = missing_required_model_files(app.config)
+        if missing_models:
+            details = "\n".join(f"  - {name}: {path}" for name, path in missing_models.items())
+            raise ModelLoadError(
+                "Required model files are missing. Copy the checkpoints to the "
+                f"documented destinations or set the matching INSPECTRA_*_MODEL_PATH environment variable:\n{details}"
+            )
 
         try:
 
